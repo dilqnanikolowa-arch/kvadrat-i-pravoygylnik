@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика 5. клас: Лице и обиколка</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .correct { border-color: #10B981; background-color: #ECFDF5; }
+        .incorrect { border-color: #EF4444; background-color: #FEF2F2; }
+        .input-focus:focus { border-color: #6366f1; ring: 2px; ring-color: #6366f1; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen p-4 md:p-8 font-sans text-slate-900">
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 p-10 text-white text-center">
+            <h1 class="text-4xl font-black mb-3">Контролна работа: Геометрия</h1>
+            <p class="text-indigo-100 text-lg">Лице и обиколка на правоъгълник и квадрат. Обиколка на триъгълник.</p>
+        </div>
+
+        <!-- Student Info -->
+        <div class="p-6 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row gap-6 items-center">
+            <div class="flex items-center gap-3 w-full">
+                <span class="font-bold text-slate-700">Ученик:</span>
+                <input type="text" id="student-name" placeholder="Име и фамилия" 
+                       class="flex-grow p-3 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500 bg-white shadow-sm">
+            </div>
+            <div id="score-badge" class="hidden px-6 py-2 bg-indigo-600 text-white rounded-full font-bold shadow-lg animate-bounce">
+                Резултат: <span id="final-score">0</span> / 15
+            </div>
+        </div>
+
+        <div class="p-8 space-y-10">
+            
+            <!-- SECTION 1: OPEN QUESTIONS -->
+            <div class="space-y-8">
+                <h3 class="text-xl font-bold text-indigo-800 border-l-4 border-indigo-500 pl-4">Част I: Изчисления с десетични дроби и превръщане</h3>
+                
+                <!-- Q1 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">1. Правоъгълник има страна a = 14,2 cm, а страната b е с 3,8 cm по-къса от нея. Намерете обиколката P.</p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-indigo-600 font-bold">P =</span>
+                        <input type="text" id="ans-1" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">cm</span>
+                        <span id="f-1" class="hidden font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">2. Квадрат има страна a = 0,25 dm. Пресметнете лицето му S в квадратни сантиметри (cm²).</p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-indigo-600 font-bold">S =</span>
+                        <input type="text" id="ans-2" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">cm²</span>
+                        <span id="f-2" class="hidden font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">3. Обиколката на равностранен триъгълник е 16,2 cm. Намерете дължината на страната му a.</p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-indigo-600 font-bold">a =</span>
+                        <input type="text" id="ans-3" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">cm</span>
+                        <span id="f-3" class="hidden font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">4. Лицето на правоъгълник е S = 42,5 cm². Ако страната a = 5 cm, колко сантиметра е обиколката му P?</p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-indigo-600 font-bold">P =</span>
+                        <input type="text" id="ans-4" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">cm</span>
+                        <span id="f-4" class="hidden font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">5. Едната страна на правоъгълник е 8 cm, а лицето му е равно на лицето на квадрат със страна 6 cm. Намерете обиколката на правоъгълника.</p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-indigo-600 font-bold">P =</span>
+                        <input type="text" id="ans-5" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">cm</span>
+                        <span id="f-5" class="hidden font-bold"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: TEST QUESTIONS -->
+            <div class="space-y-8">
+                <h3 class="text-xl font-bold text-indigo-800 border-l-4 border-indigo-500 pl-4">Част II: Логически и тестови задачи</h3>
+
+                <!-- Q6 -->
+                <div class="space-y-3">
+                    <p class="text-lg font-medium">6. Ако страната на един квадрат се увеличи 2 пъти, лицето му се увеличава:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q6" value="a"> 2 пъти</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q6" value="b"> 4 пъти</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q6" value="c"> 8 пъти</label>
+                    </div>
+                    <span id="f-6" class="hidden font-bold text-sm ml-4"></span>
+                </div>
+
+                <!-- Q7 -->
+                <div class="space-y-3">
+                    <p class="text-lg font-medium">7. Правоъгълник има лице S = 48 cm². Кои могат да бъдат дължините на неговите страни?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q7" value="a"> 12 cm и 36 cm</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q7" value="b"> 4 cm и 12 cm</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q7" value="c"> 6 cm и 8 cm</label>
+                    </div>
+                    <span id="f-7" class="hidden font-bold text-sm ml-4"></span>
+                </div>
+
+                <!-- Q8 -->
+                <div class="space-y-3">
+                    <p class="text-lg font-medium">8. Фигура е съставена от два еднакви квадрата със страна 5 cm, долепени един до друг. Обиколката на получената фигура е:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q8" value="a"> 30 cm</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q8" value="b"> 40 cm</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q8" value="c"> 25 cm</label>
+                    </div>
+                    <span id="f-8" class="hidden font-bold text-sm ml-4"></span>
+                </div>
+
+                <!-- Added 7 more high-level questions for total of 15 -->
+                <!-- Q9 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">9. Периметърът на правоъгълник е 24,8 cm. Едната страна е 6,4 cm. Намерете лицето S.</p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-indigo-600 font-bold">S =</span>
+                        <input type="text" id="ans-9" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">cm²</span>
+                        <span id="f-9" class="hidden font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">10. Равнобедрен триъгълник има бедро 8,4 cm и основа, която е с 2,6 cm по-къса от бедрото. Намерете обиколката P.</p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-indigo-600 font-bold">P =</span>
+                        <input type="text" id="ans-10" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">cm</span>
+                        <span id="f-10" class="hidden font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Q11 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">11. Лицето на квадрат е 0,16 dm². Колко cm е неговата страна a?</p>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-indigo-600 font-bold">a =</span>
+                        <input type="text" id="ans-11" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">cm</span>
+                        <span id="f-11" class="hidden font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Q12 (Test) -->
+                <div class="space-y-3">
+                    <p class="text-lg font-medium">12. Колко квадрата със страна 2 cm могат да се отрежат от правоъгълник със страни 8 cm и 6 cm?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q12" value="a"> 12</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q12" value="b"> 24</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q12" value="c"> 10</label>
+                    </div>
+                    <span id="f-12" class="hidden font-bold text-sm ml-4"></span>
+                </div>
+
+                <!-- Q13 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">13. Обиколката на правоъгълна градина е 120 m. Ако ширината е 20,5 m, намерете дължината в метри.</p>
+                    <div class="flex items-center gap-3">
+                        <input type="text" id="ans-13" class="border-2 border-slate-200 rounded-lg p-2 w-32 input-focus" placeholder="?">
+                        <span class="text-slate-500">m</span>
+                        <span id="f-13" class="hidden font-bold"></span>
+                    </div>
+                </div>
+
+                <!-- Q14 (Test) -->
+                <div class="space-y-3">
+                    <p class="text-lg font-medium">14. 5 квадратни дециметра (dm²) са равни на:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q14" value="a"> 50 cm²</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q14" value="b"> 500 cm²</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q14" value="c"> 5000 cm²</label>
+                    </div>
+                    <span id="f-14" class="hidden font-bold text-sm ml-4"></span>
+                </div>
+
+                <!-- Q15 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <p class="text-lg font-semibold text-slate-800">15. Ако квадрат със страна 4 cm и правоъгълник със страни 8 cm и 2 cm имат равни лица, коя фигура има по-голяма обиколка?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q15" value="a"> Квадратът</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q15" value="b"> Правоъгълникът</label>
+                        <label class="p-4 border-2 rounded-2xl cursor-pointer hover:bg-indigo-50 flex items-center gap-2"><input type="radio" name="q15" value="c"> Равни са</label>
+                    </div>
+                    <span id="f-15" class="hidden font-bold text-sm ml-4"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="p-10 bg-indigo-50 border-t border-slate-200 text-center space-y-6">
+            <button onclick="checkAnswers()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xl font-bold px-12 py-4 rounded-2xl shadow-xl transition transform active:scale-95">
+                Завърши теста
+            </button>
+            <div class="text-slate-500 text-sm">Всички десетични знаци записвайте със запетая или точка.</div>
+        </div>
+    </div>
+
+    <script>
+        const answers = {
+            1: ["49.2", "49,2"],  // a=14.2, b=10.4 -> P=2(14.2+10.4)=2*24.6
+            2: ["6.25", "6,25"],  // 0.25dm = 2.5cm -> 2.5*2.5=6.25
+            3: ["5.4", "5,4"],    // 16.2 / 3
+            4: ["27"],            // S=42.5, a=5 -> b=8.5 -> P=2(5+8.5)=27
+            5: ["25"],            // S_sq=36, a_rect=8 -> b=4.5 -> P=2(8+4.5)=25
+            6: "b",               // 2x side -> 4x area
+            7: "c",               // 6*8=48
+            8: "a",               // 5+5+5+5+5+5=30 (two middle sides are hidden)
+            9: ["38.4", "38,4"],  // P=24.8 -> a+b=12.4. 12.4-6.4=6. b=6. S=6.4*6=38.4
+            10: ["22.6", "22,6"], // 8.4 + 8.4 + (8.4-2.6) = 16.8 + 5.8 = 22.6
+            11: ["4"],            // 0.16dm2 = 16cm2 -> a=4cm
+            12: "a",              // (8/2) * (6/2) = 4 * 3 = 12
+            13: ["39.5", "39,5"], // 120/2 = 60. 60 - 20.5 = 39.5
+            14: "b",              // 1dm2 = 100cm2 -> 5dm2 = 500cm2
+            15: "b"               // Sq: P=16, Rect: P=20
+        };
+
+        function checkAnswers() {
+            let score = 0;
+            const student = document.getElementById('student-name').value.trim();
+            if(!student) {
+                alert("Моля, въведете име преди проверка.");
+                return;
+            }
+
+            // Check text answers
+            [1,2,3,4,5,9,10,11,13].forEach(id => {
+                const input = document.getElementById(`ans-${id}`);
+                const feedback = document.getElementById(`f-${id}`);
+                const val = input.value.trim().replace(',', '.');
+                
+                if (answers[id].some(a => a.replace(',', '.') === val)) {
+                    input.classList.add('correct');
+                    feedback.textContent = "✓";
+                    feedback.className = "text-emerald-600 font-bold ml-2";
+                    score++;
+                } else {
+                    input.classList.add('incorrect');
+                    feedback.textContent = "✕ " + (answers[id][0]);
+                    feedback.className = "text-red-500 font-bold ml-2";
+                }
+                feedback.classList.remove('hidden');
+            });
+
+            // Check radio answers
+            [6,7,8,12,14,15].forEach(id => {
+                const checked = document.querySelector(`input[name="q${id}"]:checked`);
+                const feedback = document.getElementById(`f-${id}`);
+                
+                if(checked && checked.value === answers[id]) {
+                    feedback.textContent = "✓ Верен отговор";
+                    feedback.className = "text-emerald-600 font-bold block mt-2 text-sm";
+                    score++;
+                } else {
+                    feedback.textContent = "✕ Грешен отговор";
+                    feedback.className = "text-red-500 font-bold block mt-2 text-sm";
+                }
+                feedback.classList.remove('hidden');
+            });
+
+            const badge = document.getElementById('score-badge');
+            document.getElementById('final-score').textContent = score;
+            badge.classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
